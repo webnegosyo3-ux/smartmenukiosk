@@ -1,0 +1,27 @@
+pluginManagement {
+    def flutterSdkPath = {
+        def properties = new Properties()
+        def propertiesFile = new File(rootDir.absolutePath + "/local.properties")
+        if (propertiesFile.exists()) {
+            properties.load(propertiesFile.newDataInputStream())
+        }
+        def flutterSdkPath = properties.getProperty('flutter.sdk')
+        if (!flutterSdkPath) {
+            throw new GradleException("flutter.sdk not set in local.properties")
+        }
+        return flutterSdkPath
+    }
+    settings.ext.flutterSdkPath = flutterSdkPath()
+
+    includeBuild "${settings.ext.flutterSdkPath}/packages/flutter_tools/gradle"
+
+    plugins {
+        id "dev.flutter.flutter-gradle-plugin" version "1.0.0" apply false
+    }
+}
+
+def flutterRoot = settings.ext.flutterSdkPath
+
+include ":app"
+
+project(":app").projectDir = new File(flutterRoot + "/../smartmenukiosk/android/app")
