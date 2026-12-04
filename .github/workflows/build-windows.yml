@@ -39,14 +39,14 @@ jobs:
           powershell -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('.', 'smartmenukiosk-windows.zip')"
 
       - name: Upload Windows EXE as artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: smartmenukiosk-windows
           path: build/windows/runner/Release/smartmenukiosk.exe
           retention-days: 30
 
       - name: Upload Windows ZIP as artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: smartmenukiosk-windows-portable
           path: build/windows/runner/Release/smartmenukiosk-windows.zip
