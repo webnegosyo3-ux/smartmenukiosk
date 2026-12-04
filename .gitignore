@@ -84,5 +84,14 @@ windows/flutter/generated_plugins.cmake
 # Web
 lib/generated_plugin_registrant.dart
 
+# Environment variables and secrets (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+.env.production.local
+*.pem
+*.key
+*.p8
+
 # Exceptions to above rules.
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
