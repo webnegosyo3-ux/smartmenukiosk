@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+import '../main.dart';
 
 class KioskWebView extends StatefulWidget {
   final String url;
@@ -168,7 +169,7 @@ class _KioskWebViewState extends State<KioskWebView> {
                   right: 0,
                   child: LinearProgressIndicator(
                     backgroundColor: Colors.transparent,
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFDC143C)),
+                    valueColor: AlwaysStoppedAnimation<Color>(SmartMenuKioskApp.brandRed),
                     minHeight: 3,
                   ),
                 ),
@@ -226,7 +227,7 @@ class _KioskWebViewState extends State<KioskWebView> {
                         vertical: 8,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.black87,
+                        color: SmartMenuKioskApp.brandBlack,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(

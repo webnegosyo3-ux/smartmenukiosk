@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../main.dart';
 import '../providers/app_state_provider.dart';
 import '../utils/url_validator.dart';
 
@@ -52,23 +53,24 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         elevation: 0,
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: 24),
+              const SizedBox(height: 32),
               // Logo
               Container(
-                width: 140,
-                height: 140,
+                width: 150,
+                height: 150,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(28),
+                  borderRadius: BorderRadius.circular(32),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
+                      color: Colors.black.withOpacity(0.10),
+                      blurRadius: 20,
+                      offset: const Offset(0, 6),
                     ),
                   ],
                 ),
@@ -78,50 +80,61 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   fit: BoxFit.cover,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
+              // App name with brand colors
+              RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: 'Smart',
+                      style: GoogleFonts.poppins(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        color: SmartMenuKioskApp.brandBlack,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' Menu',
+                      style: GoogleFonts.poppins(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        color: SmartMenuKioskApp.brandRed,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' Kiosk',
+                      style: GoogleFonts.poppins(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                        color: SmartMenuKioskApp.brandBlack,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
-                'SmartMenu Kiosk',
-                style: GoogleFonts.roboto(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFFDC143C),
+                'I-set ang website link at i-activate ang kiosk mode.',
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  color: Colors.grey[600],
                 ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 4),
-              Text(
-                'I-set ang website link at i-activate ang kiosk mode.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey[600],
-                    ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 40),
               // URL Input
               TextField(
                 controller: _urlController,
                 keyboardType: TextInputType.url,
+                style: GoogleFonts.poppins(fontSize: 15),
                 decoration: InputDecoration(
                   hintText: 'https://example.com',
                   labelText: 'Website Link',
-                  prefixIcon: const Icon(Icons.link),
+                  labelStyle: GoogleFonts.poppins(color: Colors.grey[600]),
+                  prefixIcon: const Icon(Icons.link, color: SmartMenuKioskApp.brandRed),
                   errorText: _errorMessage,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(
-                      color: _errorMessage != null ? Colors.red : Colors.grey[300]!,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: Color(0xFFDC143C),
-                      width: 2,
-                    ),
-                  ),
+                  errorStyle: GoogleFonts.poppins(fontSize: 12),
                 ),
                 onChanged: (value) {
                   if (_errorMessage != null) {
@@ -135,26 +148,36 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: _startKioskMode,
-                  icon: const Icon(Icons.fullscreen),
-                  label: const Text('Allow Kiosk Mode'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFDC143C),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                  icon: const Icon(Icons.fullscreen, size: 22),
+                  label: Text(
+                    'Allow Kiosk Mode',
+                    style: GoogleFonts.poppins(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
                     ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-              Text(
-                'Swipe left ng 5 beses para lumabas ng kiosk mode.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              const SizedBox(height: 14),
+              // Hint
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.swipe_left, size: 18, color: SmartMenuKioskApp.brandYellow),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Swipe left ng 5 beses para lumabas',
+                    style: GoogleFonts.poppins(
+                      fontSize: 12,
                       color: Colors.grey[500],
                     ),
-                textAlign: TextAlign.center,
+                  ),
+                ],
               ),
+              const SizedBox(height: 16),
             ],
           ),
         ),

@@ -13,6 +13,10 @@ void main() async {
 class SmartMenuKioskApp extends StatelessWidget {
   const SmartMenuKioskApp({Key? key}) : super(key: key);
 
+  static const Color brandRed = Color(0xFFE31E24);
+  static const Color brandYellow = Color(0xFFFFB300);
+  static const Color brandBlack = Color(0xFF1A1A1A);
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -24,21 +28,43 @@ class SmartMenuKioskApp extends StatelessWidget {
         theme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFFDC143C),
+            seedColor: brandRed,
+            primary: brandRed,
             brightness: Brightness.light,
           ),
-          textTheme: GoogleFonts.robotoTextTheme(),
+          textTheme: GoogleFonts.poppinsTextTheme(),
+          scaffoldBackgroundColor: const Color(0xFFFAFAFA),
           appBarTheme: AppBarTheme(
             centerTitle: true,
-            backgroundColor: const Color(0xFFDC143C),
+            backgroundColor: brandRed,
             foregroundColor: Colors.white,
             elevation: 0,
-            titleTextStyle: GoogleFonts.roboto(
+            titleTextStyle: GoogleFonts.poppins(
               fontSize: 20,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
           ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+            backgroundColor: brandRed,
+            foregroundColor: Colors.white,
+            elevation: 2,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: brandRed, width: 2),
+          ),
+        ),
         ),
         themeMode: ThemeMode.light,
         home: const AppRouter(),
