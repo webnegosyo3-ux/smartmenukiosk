@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -21,11 +22,22 @@ class _KioskWebViewState extends State<KioskWebView> {
   bool _isLoading = true;
   String? _errorMessage;
 
+  // Swipe-to-exit detection
+  static const int _swipesToExit = 5;
+  static const double _minSwipeDistance = 50;
+  static const int _swipeTimeoutMs = 2500;
+
+  int _leftSwipeCount = 0;
+  Offset? _pointerStart;
+  DateTime? _lastSwipeTime;
+  bool _showSwipeIndicator = false;
+
   @override
   void initState() {
     super.initState();
     _initializeWebView();
     _activateWakeLock();
+    _enterFullscreen();
   }
 
   Future<void> _initializeWebView() async {
@@ -46,7 +58,6 @@ class _KioskWebViewState extends State<KioskWebView> {
             });
           },
           onNavigationRequest: (NavigationRequest request) {
-            // Allow all navigation in kiosk mode
             return NavigationDecision.navigate;
           },
         ),
@@ -70,93 +81,101 @@ class _KioskWebViewState extends State<KioskWebView> {
     }
   }
 
+  Future<void> _enterFullscreen() async {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+  }
+
+  Future<void> _exitFullscreen() async {
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: SystemUiOverlay.values,
+    );
+  }
+
+  void _handlePointerDown(PointerDownEvent event) {
+    _pointerStart = event.position;
+  }
+
+  void _handlePointerUp(PointerUpEvent event) {
+    if (_pointerStart == null) return;
+    final dx = event.position.dx - _pointerStart!.dx;
+
+    if (dx < -_minSwipeDistance) {
+      // Left swipe detected
+      final now = DateTime.now();
+      if (_lastSwipeTime != null &&
+          now.difference(_lastSwipeTime!).inMilliseconds > _swipeTimeoutMs) {
+        _leftSwipeCount = 0;
+      }
+      _leftSwipeCount++;
+      _lastSwipeTime = now;
+
+      setState(() => _showSwipeIndicator = true);
+
+      if (_leftSwipeCount >= _swipesToExit) {
+        _leftSwipeCount = 0;
+        _exitKiosk();
+      } else {
+        // Hide indicator after a short delay
+        Future.delayed(const Duration(milliseconds: 800), () {
+          if (mounted) setState(() => _showSwipeIndicator = false);
+        });
+      }
+    } else if (dx > _minSwipeDistance) {
+      // Right swipe resets counter
+      _leftSwipeCount = 0;
+    }
+
+    _pointerStart = null;
+  }
+
+  void _exitKiosk() {
+    _exitFullscreen();
+    widget.onExit?.call();
+  }
+
   @override
   void dispose() {
     _deactivateWakeLock();
+    _exitFullscreen();
     super.dispose();
-  }
-
-  void _showExitConfirmation() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Exit Kiosk Mode'),
-        content: const Text('Are you sure you want to exit kiosk mode?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              widget.onExit?.call();
-            },
-            child: const Text('Exit'),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () async {
-        // Block back button in kiosk mode
-        return false;
-      },
+      onWillPop: () async => false,
       child: Scaffold(
-        extendBodyBehindAppBar: true,
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(48),
-          child: AppBar(
-            backgroundColor: const Color(0xFFDC143C).withOpacity(0.95),
-            foregroundColor: Colors.white,
-            elevation: 0,
-            title: const Text(
-              'SmartMenu Kiosk',
-              style: TextStyle(fontSize: 16),
-            ),
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: _showExitConfirmation,
-                tooltip: 'Exit Kiosk Mode',
-              ),
-            ],
-          ),
-        ),
-        body: Stack(
-          children: [
-            // WebView
-            Padding(
-              padding: const EdgeInsets.only(top: 48),
-              child: WebViewWidget(controller: _controller),
-            ),
-            // Loading indicator
-            if (_isLoading)
-              Positioned(
-                top: 48,
-                left: 0,
-                right: 0,
-                child: Container(
-                  color: Colors.grey[200],
-                  height: 4,
-                  child: const LinearProgressIndicator(
+        body: Listener(
+          onPointerDown: _handlePointerDown,
+          onPointerUp: _handlePointerUp,
+          child: Stack(
+            children: [
+              // WebView (fullscreen)
+              WebViewWidget(controller: _controller),
+
+              // Loading indicator
+              if (_isLoading)
+                const Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: LinearProgressIndicator(
                     backgroundColor: Colors.transparent,
                     valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFDC143C)),
+                    minHeight: 3,
                   ),
                 ),
-              ),
-            // Error message
-            if (_errorMessage != null && !_isLoading)
-              Positioned(
-                top: 48,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
+
+              // Error message
+              if (_errorMessage != null && !_isLoading)
+                Container(
                   color: Colors.white,
                   child: Center(
                     child: Column(
@@ -193,8 +212,35 @@ class _KioskWebViewState extends State<KioskWebView> {
                     ),
                   ),
                 ),
-              ),
-          ],
+
+              // Swipe-to-exit indicator
+              if (_showSwipeIndicator && _leftSwipeCount > 0)
+                Positioned(
+                  top: 40,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black87,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        'Swipe left $_swipesToExit times to exit ($_leftSwipeCount/$_swipesToExit)',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
