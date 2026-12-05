@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import '../main.dart';
 import '../providers/app_state_provider.dart';
 import '../utils/url_validator.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({Key? key}) : super(key: key);
+  const WelcomeScreen({super.key});
 
   @override
   State<WelcomeScreen> createState() => _WelcomeScreenState();
@@ -48,137 +48,243 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('SmartMenu Kiosk'),
-        elevation: 0,
-      ),
-      body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 32),
-              // Logo
-              Container(
-                width: 150,
-                height: 150,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(32),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.10),
-                      blurRadius: 20,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Image.asset(
-                  'assets/icons/smart_menu_logo.png',
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(height: 24),
-              // App name with brand colors
-              RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'Smart',
-                      style: GoogleFonts.poppins(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w800,
-                        color: SmartMenuKioskApp.brandBlack,
-                      ),
-                    ),
-                    TextSpan(
-                      text: ' Menu',
-                      style: GoogleFonts.poppins(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w800,
-                        color: SmartMenuKioskApp.brandRed,
-                      ),
-                    ),
-                    TextSpan(
-                      text: ' Kiosk',
-                      style: GoogleFonts.poppins(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w800,
-                        color: SmartMenuKioskApp.brandBlack,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'I-set ang website link at i-activate ang kiosk mode.',
-                style: GoogleFonts.poppins(
-                  fontSize: 14,
-                  color: Colors.grey[600],
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 40),
-              // URL Input
-              TextField(
-                controller: _urlController,
-                keyboardType: TextInputType.url,
-                style: GoogleFonts.poppins(fontSize: 15),
-                decoration: InputDecoration(
-                  hintText: 'https://example.com',
-                  labelText: 'Website Link',
-                  labelStyle: GoogleFonts.poppins(color: Colors.grey[600]),
-                  prefixIcon: const Icon(Icons.link, color: SmartMenuKioskApp.brandRed),
-                  errorText: _errorMessage,
-                  errorStyle: GoogleFonts.poppins(fontSize: 12),
-                ),
-                onChanged: (value) {
-                  if (_errorMessage != null) {
-                    setState(() => _errorMessage = null);
-                  }
-                },
-              ),
-              const Spacer(),
-              // Allow Kiosk Mode Button
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: _startKioskMode,
-                  icon: const Icon(Icons.fullscreen, size: 22),
-                  label: Text(
-                    'Allow Kiosk Mode',
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
-              // Hint
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.swipe_left, size: 18, color: SmartMenuKioskApp.brandYellow),
-                  const SizedBox(width: 6),
-                  Text(
-                    'Swipe left ng 5 beses para lumabas',
-                    style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      color: Colors.grey[500],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
+      // Gradient background matching logo warm tones
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFFF3E0), // warm yellow-white at top
+              Color(0xFFFFF8F0), // soft off-white at bottom
             ],
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 28.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 36),
+
+                // Logo with shadow + yellow ring border like the logo
+                Container(
+                  width: 170,
+                  height: 170,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(36),
+                    border: Border.all(
+                      color: SmartMenuKioskApp.brandYellow,
+                      width: 3.5,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: SmartMenuKioskApp.brandRed.withOpacity(0.18),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                      BoxShadow(
+                        color: SmartMenuKioskApp.brandYellow.withOpacity(0.15),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Image.asset(
+                    'assets/icons/smart_menu_logo.png',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+
+                const SizedBox(height: 28),
+
+                // App title matching logo typography exactly
+                // "Smart" black, "Menu" red, "Kiosk" black — bold rounded
+                RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'Smart',
+                        style: GoogleFonts.nunito(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w900,
+                          color: SmartMenuKioskApp.brandBlack,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      TextSpan(
+                        text: ' Menu',
+                        style: GoogleFonts.nunito(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w900,
+                          color: SmartMenuKioskApp.brandRed,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                      TextSpan(
+                        text: ' Kiosk',
+                        style: GoogleFonts.nunito(
+                          fontSize: 34,
+                          fontWeight: FontWeight.w900,
+                          color: SmartMenuKioskApp.brandBlack,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 6),
+
+                // Yellow underline accent matching logo bottom swoosh
+                Container(
+                  width: 80,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: SmartMenuKioskApp.brandYellow,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Text(
+                  'Enter your menu website and start kiosk mode',
+                  style: GoogleFonts.nunito(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF888888),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+
+                const SizedBox(height: 36),
+
+                // URL input card
+                Container(
+                  decoration: BoxDecoration(
+                    color: SmartMenuKioskApp.brandWhite,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.07),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Website URL',
+                        style: GoogleFonts.nunito(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: SmartMenuKioskApp.brandBlack,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _urlController,
+                        keyboardType: TextInputType.url,
+                        style: GoogleFonts.nunito(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: SmartMenuKioskApp.brandBlack,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'https://yourmenu.com',
+                          prefixIcon: const Icon(
+                            Icons.link_rounded,
+                            color: SmartMenuKioskApp.brandRed,
+                          ),
+                          errorText: _errorMessage,
+                        ),
+                        onChanged: (value) {
+                          if (_errorMessage != null) {
+                            setState(() => _errorMessage = null);
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 32),
+
+                // Launch button — bold, full-width, red with yellow shadow
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: _startKioskMode,
+                    icon: const Icon(Icons.rocket_launch_rounded, size: 22),
+                    label: Text(
+                      'Launch Kiosk Mode',
+                      style: GoogleFonts.nunito(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      backgroundColor: SmartMenuKioskApp.brandRed,
+                      foregroundColor: SmartMenuKioskApp.brandWhite,
+                      elevation: 4,
+                      shadowColor: SmartMenuKioskApp.brandYellow.withOpacity(0.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Exit hint with yellow icon
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: SmartMenuKioskApp.brandYellow.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: SmartMenuKioskApp.brandYellow.withOpacity(0.4),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.swipe_left_rounded,
+                        size: 18,
+                        color: SmartMenuKioskApp.brandYellow,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Swipe left 5× to exit kiosk mode',
+                        style: GoogleFonts.nunito(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF886600),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 32),
+              ],
+            ),
           ),
         ),
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import '../main.dart';
@@ -232,9 +233,10 @@ class _KioskWebViewState extends State<KioskWebView> {
                       ),
                       child: Text(
                         'Swipe left $_swipesToExit times to exit ($_leftSwipeCount/$_swipesToExit)',
-                        style: const TextStyle(
+                        style: GoogleFonts.nunito(
                           color: Colors.white,
                           fontSize: 13,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
