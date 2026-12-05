@@ -81,12 +81,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: SmartMenuKioskApp.brandRed.withOpacity(0.18),
+                        color: SmartMenuKioskApp.brandRed.withValues(alpha: 0.18),
                         blurRadius: 24,
                         offset: const Offset(0, 8),
                       ),
                       BoxShadow(
-                        color: SmartMenuKioskApp.brandYellow.withOpacity(0.15),
+                        color: SmartMenuKioskApp.brandYellow.withValues(alpha: 0.15),
                         blurRadius: 16,
                         offset: const Offset(0, 4),
                       ),
@@ -171,7 +171,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.07),
+                        color: Colors.black.withValues(alpha: 0.07),
                         blurRadius: 16,
                         offset: const Offset(0, 4),
                       ),
@@ -238,7 +238,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                       backgroundColor: SmartMenuKioskApp.brandRed,
                       foregroundColor: SmartMenuKioskApp.brandWhite,
                       elevation: 4,
-                      shadowColor: SmartMenuKioskApp.brandYellow.withOpacity(0.5),
+                      shadowColor: SmartMenuKioskApp.brandYellow.withValues(alpha: 0.5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18),
                       ),
@@ -255,10 +255,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: SmartMenuKioskApp.brandYellow.withOpacity(0.12),
+                    color: SmartMenuKioskApp.brandYellow.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
-                      color: SmartMenuKioskApp.brandYellow.withOpacity(0.4),
+                      color: SmartMenuKioskApp.brandYellow.withValues(alpha: 0.4),
                     ),
                   ),
                   child: Row(

@@ -5,7 +5,7 @@ import '../widgets/kiosk_webview.dart';
 import '../utils/kiosk_manager.dart';
 
 class KioskModeScreen extends StatefulWidget {
-  const KioskModeScreen({Key? key}) : super(key: key);
+  const KioskModeScreen({super.key});
 
   @override
   State<KioskModeScreen> createState() => _KioskModeScreenState();

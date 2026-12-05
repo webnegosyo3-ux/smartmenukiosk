@@ -104,7 +104,7 @@ class SmartMenuKioskApp extends StatelessWidget {
               backgroundColor: brandRed,
               foregroundColor: brandWhite,
               elevation: 3,
-              shadowColor: brandRed.withOpacity(0.4),
+              shadowColor: brandRed.withValues(alpha: 0.4),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -139,11 +139,11 @@ class SmartMenuKioskApp extends StatelessWidget {
               borderSide: const BorderSide(color: brandRed, width: 2.5),
             ),
             labelStyle: GoogleFonts.nunito(
-              color: Color(0xFF888888),
+              color: const Color(0xFF888888),
               fontWeight: FontWeight.w600,
             ),
             hintStyle: GoogleFonts.nunito(
-              color: Color(0xFFBBBBBB),
+              color: const Color(0xFFBBBBBB),
               fontWeight: FontWeight.w500,
             ),
             contentPadding: const EdgeInsets.symmetric(
@@ -154,7 +154,7 @@ class SmartMenuKioskApp extends StatelessWidget {
           cardTheme: CardThemeData(
             color: brandWhite,
             elevation: 2,
-            shadowColor: Colors.black.withOpacity(0.08),
+            shadowColor: Colors.black.withValues(alpha: 0.08),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),

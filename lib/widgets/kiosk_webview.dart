@@ -10,10 +10,10 @@ class KioskWebView extends StatefulWidget {
   final VoidCallback? onExit;
 
   const KioskWebView({
-    Key? key,
+    super.key,
     required this.url,
     this.onExit,
-  }) : super(key: key);
+  });
 
   @override
   State<KioskWebView> createState() => _KioskWebViewState();
@@ -151,8 +151,8 @@ class _KioskWebViewState extends State<KioskWebView> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => false,
+    return PopScope(
+      canPop: false,
       child: Scaffold(
         body: Listener(
           onPointerDown: _handlePointerDown,
