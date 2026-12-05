@@ -151,7 +151,7 @@ class SmartMenuKioskApp extends StatelessWidget {
               vertical: 18,
             ),
           ),
-          cardTheme: CardTheme(
+          cardTheme: CardThemeData(
             color: brandWhite,
             elevation: 2,
             shadowColor: Colors.black.withOpacity(0.08),
