@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'dart:io' show Platform;
 import '../providers/app_state_provider.dart';
 import '../widgets/kiosk_webview.dart';
 import '../utils/kiosk_manager.dart';
@@ -14,7 +13,6 @@ class KioskModeScreen extends StatefulWidget {
 
 class _KioskModeScreenState extends State<KioskModeScreen> {
   late KioskManager _kioskManager;
-  bool _showInstructions = false;
 
   @override
   void initState() {
@@ -32,7 +30,6 @@ class _KioskModeScreenState extends State<KioskModeScreen> {
       
       if (mounted) {
         appState.setKioskModeActive(true);
-        setState(() => _showInstructions = false);
       }
     } catch (e) {
       if (mounted) {

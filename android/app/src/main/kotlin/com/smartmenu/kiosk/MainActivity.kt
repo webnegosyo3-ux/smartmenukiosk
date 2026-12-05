@@ -1,9 +1,5 @@
 package com.smartmenu.kiosk
 
-import android.app.admin.DevicePolicyManager
-import android.content.ComponentName
-import android.content.Intent
-import android.os.Build
 import android.view.WindowManager
 import android.view.View
 import io.flutter.embedding.android.FlutterActivity
@@ -59,7 +55,7 @@ class MainActivity : FlutterActivity() {
                 or View.SYSTEM_UI_FLAG_FULLSCREEN
                 or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                 or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-        )
+            )
     }
 
     private fun setWakeLock(enable: Boolean) {
@@ -71,8 +67,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onBackPressed() {
-        // Block back button during kiosk mode
-        // Only allow exiting via app UI
+        // Block back button during kiosk mode.
+        // Only allow exiting via the app UI.
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

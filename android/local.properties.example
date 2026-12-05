@@ -1,8 +1,0 @@
-# This file contains the local.properties example configuration
-# Copy this file to local.properties and update the flutter.sdk path
-
-sdk.dir=C:\\Users\\[YourUsername]\\AppData\\Local\\Android\\sdk
-flutter.sdk=C:\\Users\\[YourUsername]\\flutter
-
-# Optional: Configure signing
-# See BUILD.md for keystore setup

@@ -1,5 +1,7 @@
-import 'package:window_manager/window_manager.dart';
 import 'dart:io' show Platform;
+import 'dart:ui' show Size;
+
+import 'package:window_manager/window_manager.dart';
 
 class WindowsKioskManager {
   static Future<void> enterFullscreen() async {
