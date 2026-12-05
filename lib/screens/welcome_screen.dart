@@ -76,7 +76,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(
-                  'assets/icons/smart_menu_logo.jpg',
+                  'assets/icons/smart_menu_logo.png',
                   fit: BoxFit.cover,
                 ),
               ),
