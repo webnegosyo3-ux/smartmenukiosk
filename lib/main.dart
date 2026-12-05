@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'providers/app_state_provider.dart';
@@ -23,7 +23,7 @@ class SmartMenuKioskApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Nunito matches the logo's rounded bold font style
-    final baseTextTheme = GoogleFonts.nunitoTextTheme();
+    final baseTextTheme = ThemeData(brightness: Brightness.light).textTheme;
 
     return MultiProvider(
       providers: [
