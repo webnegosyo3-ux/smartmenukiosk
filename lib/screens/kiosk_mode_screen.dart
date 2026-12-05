@@ -214,7 +214,7 @@ Your device will be ready for kiosk use.''';
               },
             ),
             ListTile(
-              leading: const Icon(Icons.device_other),
+              leading: const Icon(Icons.devices),
               title: const Text('Change Device'),
               onTap: () {
                 Navigator.pop(context);
