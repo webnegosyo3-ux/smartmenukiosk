@@ -66,6 +66,14 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private fun activateLockTask() {
+        try {
+            startLockTask()
+        } catch (e: Exception) {
+            // Lock task mode requires the app to be allowlisted (device owner).
+        }
+    }
+
     override fun onBackPressed() {
         // Block back button during kiosk mode.
         // Only allow exiting via the app UI.

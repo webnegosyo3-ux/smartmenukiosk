@@ -54,7 +54,6 @@ app.*.map.json
 **/ios/**/DerivedData/
 **/ios/**/Icon?
 **/ios/**/Icon.*
-**/ios/**/Info.plist
 **/ios/**/Pods/
 **/ios/**/.symlinks/
 **/ios/**/Flutter/Flutter.framework
