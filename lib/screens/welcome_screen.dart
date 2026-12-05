@@ -265,17 +265,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(
-                        Icons.swipe_left_rounded,
+                        Icons.swipe_rounded,
                         size: 18,
                         color: SmartMenuKioskApp.brandYellow,
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        'Swipe left 5× to exit kiosk mode',
-                        style: GoogleFonts.nunito(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF886600),
+                      Flexible(
+                        child: Text(
+                          'Swipe left & right 15× then enter password to exit',
+                          style: GoogleFonts.nunito(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF886600),
+                          ),
                         ),
                       ),
                     ],

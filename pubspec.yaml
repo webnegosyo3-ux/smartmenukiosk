@@ -37,10 +37,10 @@ flutter_launcher_icons:
   android: true
   ios: true
   remove_alpha_ios: true
-  image_path: "assets/icons/smart_menu_logo.png"
+  image_path: "assets/icons/icon_source_padded.png"
   min_sdk_android: 21
   adaptive_icon_background: "#ffffff"
-  adaptive_icon_foreground: "assets/icons/smart_menu_logo.png"
+  adaptive_icon_foreground: "assets/icons/adaptive_foreground.png"
 
 flutter:
   uses-material-design: true
